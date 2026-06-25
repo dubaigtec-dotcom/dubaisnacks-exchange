@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 240 44% 7%;
+    --foreground: 0 0% 96%;
+    --card: 240 41% 17%;
+    --card-foreground: 0 0% 100%;
+    --popover: 240 44% 7%;
+    --popover-foreground: 0 0% 96%;
+    --primary: 190 100% 50%;
+    --primary-foreground: 0 0% 10%;
+    --secondary: 220 100% 50%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 225 59% 14%;
+    --muted-foreground: 220 27% 63%;
+    --accent: 41 100% 47%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 240 41% 17%;
+    --input: 240 41% 17%;
+    --ring: 190 100% 50%;
+    --chart-1: 190 100% 80%;
+    --chart-2: 190 100% 65%;
+    --chart-3: 190 100% 50%;
+    --chart-4: 190 100% 35%;
+    --chart-5: 190 100% 20%;
+    --sidebar: 225 59% 14%;
+    --sidebar-foreground: 0 0% 96%;
+    --sidebar-primary: 190 100% 50%;
+    --sidebar-primary-foreground: 0 0% 29%;
+    --sidebar-accent: 41 100% 47%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 240 41% 17%;
+    --sidebar-ring: 190 100% 50%;
+    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-heading: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: ui-monospace, "SF Mono", Monaco, monospace;
+    --radius: 0.5rem;
+  }
+
+  * { @apply border-border; }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+    background-color: #080810;
+    background-image:
+      radial-gradient(circle, rgba(255,255,255,0.06) 1px, transparent 1px);
+    background-size: 28px 28px;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading) !important;
+  }
+}
+
+/* Dot grid background utility */
+.dot-grid {
+  background-color: #080810;
+  background-image: radial-gradient(circle, rgba(255,255,255,0.06) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Cyan glow effects */
+.glow-cyan {
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.3), 0 0 40px rgba(0, 212, 255, 0.1);
+}
+.glow-cyan-sm {
+  box-shadow: 0 0 10px rgba(0, 212, 255, 0.25);
+}
+.text-glow-cyan {
+  text-shadow: 0 0 12px rgba(0, 212, 255, 0.6);
+}
+
+/* LI.FI widget overrides — match dark Dubai Snacks theme */
+:root {
+  --lifi-theme-palette-primary-main: #00d4ff;
+  --lifi-theme-palette-background-paper: #0d1128;
+  --lifi-theme-palette-background-default: #080810;
+  --lifi-theme-shape-borderRadius: 16px;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #080810; }
+::-webkit-scrollbar-thumb { background: #1a1a3e; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #00d4ff44; }
+
+/* Animations */
+@layer utilities {
+  .animate-pulse-slow {
+    animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .fade-in { animation: fadeIn 0.4s ease both; }
+}
+
+html { scroll-behavior: smooth; }
